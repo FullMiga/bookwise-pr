@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { getBooks } from "@/api/get-books";
 import { getCategories } from "@/api/get-categories";
 import { BookCard } from "@/components/book-card";
@@ -72,7 +73,7 @@ export default function ExplorerPage() {
         <SearchInput />
       </div>
       <div className="space-y-12 mt-[54px]">
-        <div className="flex gap-3">
+        <div className="flex gap-3 overflow-x-scroll cursor-grab">
           <FilterButton category={"Tudo"} />
           {categories?.map((cat) => (
             <FilterButton key={cat.id} category={cat.name} />

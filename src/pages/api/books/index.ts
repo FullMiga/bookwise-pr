@@ -58,6 +58,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         name: book.name,
         author: book.author,
         cover_url: book.cover_url,
+        ratings: book.ratings,
         rate: getAverageRating(book.ratings),
         hasUserReview: book.ratings.some((r) => r.user_id === userId),
       }

@@ -13,7 +13,10 @@ export function SignInModal() {
   return (
     <DialogPortal>
       <DialogOverlay className="fixed inset-0 bg-black/60" />
-      <DialogContent className="bg-gray-700 p-4 py-14 rounded-xl w-[516px] fixed h-auto top-1/2 left-1/2 -translate-1/2">
+      <DialogContent
+        aria-describedby={undefined}
+        className="bg-gray-700 p-4 py-14 rounded-xl w-[516px] fixed h-auto top-1/2 left-1/2 -translate-1/2"
+      >
         <DialogClose className="absolute cursor-pointer top-4 right-4">
           <XIcon size={24} className="text-gray-400" />
         </DialogClose>
