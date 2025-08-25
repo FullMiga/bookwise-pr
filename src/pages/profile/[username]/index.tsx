@@ -7,7 +7,7 @@ import {
   UserStats,
 } from "@/templates/profile-page/sections/user-stats";
 import { UserIcon } from "@phosphor-icons/react";
-import { GetStaticPaths, GetStaticProps } from "next";
+import { GetServerSideProps } from "next";
 import Head from "next/head";
 
 interface ProfilePageProps {
@@ -36,15 +36,8 @@ export default function ProfilePage({
   );
 }
 
-export const getStaticPaths: GetStaticPaths = async () => {
-  return {
-    paths: [],
-    fallback: "blocking",
-  };
-};
-
-export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const username = String(params?.username);
+export const getServerSideProps: GetServerSideProps = async ({ query }) => {
+  const username = String(query?.username);
 
   const user = await prisma.user.findUnique({
     where: {
@@ -126,6 +119,5 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       userStats,
       userReviews,
     },
-    revalidate: 60 * 60 * 1, // 1 Hour
   };
 };
